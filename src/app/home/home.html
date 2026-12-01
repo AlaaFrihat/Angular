@@ -1,0 +1,42 @@
+<section class="hero">
+  <div class="logo-box"> ElectroShop</div>
+  <h1>Welcome to ElectroShop</h1>
+  <p class="store-desc">
+    Your modern online store for the latest laptops, smartphones, and everyday electronics accessories at competitive prices.
+  </p>
+
+  <div class="hero-links">
+    <a routerLink="/products" class="btn-main">View Products</a>
+    <a routerLink="/categories" class="btn-outline">Browse Categories</a>
+  </div>
+</section>
+
+<section class="promo-banner">
+  <h2>Special Offers</h2>
+  <p>Enjoy up to <strong>20% OFF</strong> on selected Electronics and Accessories this week!</p>
+  <a routerLink="/products" class="btn-promo">Shop Offers Now</a>
+</section>
+
+
+<div class="overview-banner">
+  <h3 class="overview-title">ELECTROSHOP OVERVIEW</h3>
+  <p class="overview-stats">
+    <span>{{ totalProducts }} Total Products</span>
+    <span class="divider">|</span>
+    <span>{{ availableProducts }} Available Products</span>
+  </p>
+</div>
+
+<section class="featured-section">
+  <h2>Featured Products</h2>
+
+  <div class="featured-grid">
+    @for (product of featuredProducts; track product.id) {
+      <div class="featured-card">
+        <h3>{{ product.name }}</h3>
+        <p class="featured-price">{{ product.price }} JD</p>
+        <a [routerLink]="['/products', product.id]" class="details-link">View Details</a>
+      </div>
+    }
+  </div>
+</section>

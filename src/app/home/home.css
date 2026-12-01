@@ -1,0 +1,140 @@
+.hero {
+  text-align: center;
+  padding: 50px 25px;
+  background-color: #1e293b;
+  color: #ffffff;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.logo-box {
+  display: inline-block;
+  background-color: #f97316;
+  color: #ffffff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.store-desc {
+  max-width: 600px;
+  margin: 12px auto 24px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.hero-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn-main,
+.btn-outline,
+.btn-promo {
+  padding: 10px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-main {
+  background-color: #f97316;
+  color: #ffffff;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.promo-banner {
+  text-align: center;
+  padding: 30px 20px;
+  background-color: #fff7ed;
+  border: 2px dashed #f97316;
+  border-radius: 12px;
+}
+
+.btn-promo {
+  display: inline-block;
+  margin-top: 12px;
+  background-color: #1e293b;
+  color: #ffffff;
+}
+.featured-section {
+  margin-top: 35px;
+  text-align: center;
+}
+
+.featured-section h2 {
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.featured-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.featured-card {
+  width: 240px;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.featured-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #f97316;
+  margin: 10px 0 16px;
+}
+
+.details-link {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #1e293b;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.details-link:hover {
+  background-color: #f97316;
+}
+
+.overview-banner {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 20px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.overview-title {
+  margin: 0 0 10px;
+  color: #ea580c;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.overview-stats {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.divider {
+  margin: 0 12px;
+  color: #64748b;
+}

@@ -47,3 +47,52 @@
   font-size: 12px;
   margin-left: 5px;
 }
+
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+  color: #f97316;
+  text-decoration: none;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  background-color: #334155;
+}
+
+.nav-links a.active {
+  background-color: #f97316;
+  color: #ffffff;
+}
+
+.page-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}

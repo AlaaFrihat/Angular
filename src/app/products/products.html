@@ -1,0 +1,29 @@
+<h2 class="title">All Products</h2>
+
+<div class="products-grid">
+  @for (product of products; track product.id) {
+    <div class="product-card" [ngClass]="{ 'out-card': !product.isAvailable }">
+      <img [src]="product.image" [alt]="product.name">
+      <h3>{{ product.name }}</h3>
+      <p><strong>Category:</strong> {{ product.category }}</p>
+      <p class="price"><strong>Price:</strong> {{ product.price }} JD</p>
+
+      @if (product.discount > 0) {
+        <p class="discount">Discount: {{ product.discount }}%</p>
+      }
+
+      <p [ngClass]="product.isAvailable ? 'available' : 'unavailable'">
+        @if (product.isAvailable) {
+          Available
+        } @else {
+          Out of Stock
+        }
+      </p>
+
+      <div class="card-actions">
+        <a [routerLink]="['/products', product.id]" class="view-btn">View Details</a>
+        <button class="delete-btn" (click)="deleteProduct(product.id)">Delete</button>
+      </div>
+    </div>
+  }
+</div>

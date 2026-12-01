@@ -8,6 +8,12 @@ import { ProductListComponent } from './product-list-component/product-list-comp
 import { ProductDetailsComponent } from './product-details-component/product-details-component';
 import { FooterComponent } from './footer-component/footer-component';
 import { ShoppingCartComponent } from './shopping-cart-component/shopping-cart-component';
+import { Home } from './home/home';
+import { Products } from './products/products';
+import { Categories } from './categories/categories';
+import { NotFound } from './not-found/not-found';
+import { AddProduct } from './add-product/add-product';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -18,9 +24,15 @@ import { ShoppingCartComponent } from './shopping-cart-component/shopping-cart-c
     ProductDetailsComponent,
     FooterComponent,
     ShoppingCartComponent,
+    Home,
+    Products,
+    Categories,
+    NotFound,
+    AddProduct,
   ],
-  imports: [BrowserModule, AppRoutingModule],
+  imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
   bootstrap: [App],
+  
 })
 export class AppModule {}

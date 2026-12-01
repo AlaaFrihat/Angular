@@ -1,22 +1,29 @@
-//>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-<p>product-details-component works!</p>
+@if (selectedProduct) {
+  <div class="details-card">
+    <img [src]="selectedProduct.image" [alt]="selectedProduct.name" class="details-img">
 
-<div class="product-details">
-  <h2>{{ProductName}}</h2>
-  <img [src]="ProductImage"/>
-  <p>{{ ProductDescription }}</p>
-  <p>Price: {{ ProductPrice | currency: 'USD' }}</p>
-  
-  <p>Status: {{ ProductStatus }}</p>
-  <p>Quantity: {{ quantity }}</p>
-  <p>Discount: {{ discountPercentage }}%</p>
-  //>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+    <div class="details-info">
+      <h2>{{ selectedProduct.name }}</h2>
+      <p><strong>Description:</strong> {{ selectedProduct.description }}</p>
+      <p><strong>Price:</strong> {{ selectedProduct.price }} JD</p>
+      <p><strong>Category:</strong> {{ selectedProduct.category }}</p>
+      <p><strong>Discount:</strong> {{ selectedProduct.discount }}%</p>
+      <p>
+        <strong>Availability Status:</strong>
+        @if (selectedProduct.isAvailable) {
+          <span class="in-stock">Available</span>
+        } @else {
+          <span class="out-stock">Out of Stock</span>
+        }
+      </p>
 
-  <p>Product Quantity: {{ ProductQuantity() }}</p>
-  <button (click)="increaseQuantity()">Increase Quantity</button>
-  <button (click)="decreaseQuantity()">Decrease Quantity</button>
-  <button (click)="AddToCart()">Add to Cart</button>
-  <p>{{ProductName}}</p>
-  <p>{{ProductDescription}}</p>
-  <P>{{ProductPrice | currency: 'USD'}}</P>
-  <p>Quantity: {{ quantity }}</p>
+      <a routerLink="/products" class="back-btn">Back to Products</a>
+    </div>
+  </div>
+} @else {
+  <div class="error-box">
+    <h2>Product Not Found</h2>
+    <p>The product ID you entered does not exist.</p>
+    <a routerLink="/products" class="back-btn">Back to Products</a>
+  </div>
+}

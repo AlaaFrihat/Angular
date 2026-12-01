@@ -36,14 +36,7 @@
   ///>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>TASK3>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
   
 
-<app-product-details-component
-  [ProductName]="ProductName()"
-  [ProductDescription]="ProductDescription()"
-  [ProductPrice]="ProductPrice()"
-  [ProductStatus]="ProductAvailability()"
-  (addToCartEvent)="handleAddToCart($event)">
-</app-product-details-component>
-<button (click)="showSecondProduct()">Show Second Product</button>
+
 
   
 
@@ -98,4 +91,27 @@
   }
 </div>
 
+///>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>TASK 5>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
+<nav class="navbar">
+  <a class="brand" routerLink="/home"> ElectroShop</a>
+
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+    </li>
+    <li>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+    </li>
+    <li>
+      <a routerLink="/categories" routerLinkActive="active">Categories</a>
+    </li>
+    <li>
+  <a routerLink="/add-product" routerLinkActive="active">Add Product</a>
+</li>
+  </ul>
+</nav>
+
+<main class="page-container">
+  <router-outlet></router-outlet>
+</main>

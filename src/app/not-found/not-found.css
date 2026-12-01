@@ -1,0 +1,24 @@
+.not-found {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.not-found h1 {
+  font-size: 72px;
+  color: #f97316;
+  margin: 0;
+}
+
+.not-found p {
+  color: #64748b;
+  margin: 12px 0 24px;
+}
+
+.home-btn {
+  padding: 10px 22px;
+  background-color: #1e293b;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}

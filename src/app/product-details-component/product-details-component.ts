@@ -1,41 +1,22 @@
-import { Component, signal, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Product } from '../models/product.model';
+import { ProductService } from '../service/product';
 
 @Component({
   selector: 'app-product-details-component',
   standalone: false,
-  styleUrl: './product-details-component.css',
   templateUrl: './product-details-component.html',
+  styleUrl: './product-details-component.css'
 })
-export class ProductDetailsComponent {
-  @Input() ProductName: string = 'Laptop';
-  @Input() ProductDescription: string = 'High-performance laptop';
-  @Input() ProductPrice: number = 750;
-  @Input() ProductStatus: string = 'Available';
-  @Input() quantity: number = 5;
+export class ProductDetailsComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private productService = inject(ProductService);
 
-  ProductImage: string = 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400';
-  isDisabled: boolean = false;
-  discountPercentage: number = 10;
+  selectedProduct?: Product;
 
-  ProductQuantity = signal(0);
-
-  increaseQuantity(): void {
-    this.ProductQuantity.update((val) => val + 1);
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.selectedProduct = this.productService.getProductById(id);
   }
-
-  decreaseQuantity(): void {
-    this.ProductQuantity.update((val) => (val > 0 ? val - 1 : val));
-  }
-
-  @Output() addToCartEvent = new EventEmitter<{ name: string; quantity: number; price: number }>();
-
-  AddToCart(): void {
-    this.addToCartEvent.emit({
-      name: this.ProductName,
-      quantity: this.ProductQuantity(),
-      price: this.ProductPrice
-    });
-  }
-
-  
 }
