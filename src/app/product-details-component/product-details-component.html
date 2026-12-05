@@ -1,29 +1,57 @@
-@if (selectedProduct) {
-  <div class="details-card">
-    <img [src]="selectedProduct.image" [alt]="selectedProduct.name" class="details-img">
-
-    <div class="details-info">
-      <h2>{{ selectedProduct.name }}</h2>
-      <p><strong>Description:</strong> {{ selectedProduct.description }}</p>
-      <p><strong>Price:</strong> {{ selectedProduct.price }} JD</p>
-      <p><strong>Category:</strong> {{ selectedProduct.category }}</p>
-      <p><strong>Discount:</strong> {{ selectedProduct.discount }}%</p>
-      <p>
-        <strong>Availability Status:</strong>
-        @if (selectedProduct.isAvailable) {
-          <span class="in-stock">Available</span>
-        } @else {
-          <span class="out-stock">Out of Stock</span>
+<div class="details-container">
+  @if (product) {
+    <div class="details-card">
+      <div class="details-image-box">
+        <img [src]="product.image" [alt]="product.name" class="details-img">
+        @if (product.discount > 0) {
+          <span class="badge-offer">{{ (product.discount / 100) | percent }} OFF</span>
         }
-      </p>
+      </div>
 
+      <div class="details-info">
+        <span class="category-tag">{{ product.category | titlecase }}</span>
+        <h2>{{ product.name | titlecase }}</h2>
+
+        <p class="description">
+          <strong>Description:</strong> {{ product.description | slice:0:180 }}
+        </p>
+
+        <div class="pricing-box">
+          <p>
+            <strong>Original Price:</strong>
+            <span>{{ product.price | currency:'JOD':'symbol':'1.2-2' }}</span>
+          </p>
+
+          <p>
+            <strong>Discount:</strong>
+            <span>{{ (product.discount / 100) | percent }}</span>
+            <small class="decimal-note">({{ product.discount | number:'1.2-2' }}%)</small>
+          </p>
+
+          <p class="final-price">
+            <strong>Final Price:</strong>
+            <span>{{ finalPrice | currency:'JOD':'symbol':'1.2-2' }}</span>
+            <small class="decimal-note">({{ finalPrice | number:'1.2-2' }})</small>
+          </p>
+        </div>
+
+        <p class="availability">
+          <strong>Availability:</strong>
+          @if (product.isAvailable) {
+            <span class="in-stock">Available</span>
+          } @else {
+            <span class="out-stock">Out of Stock</span>
+          }
+        </p>
+
+        <a routerLink="/products" class="back-btn">Back to Products</a>
+      </div>
+    </div>
+  } @else {
+    <div class="not-found-box">
+      <h3>Product Not Found</h3>
+      <p>The product you are looking for does not exist.</p>
       <a routerLink="/products" class="back-btn">Back to Products</a>
     </div>
-  </div>
-} @else {
-  <div class="error-box">
-    <h2>Product Not Found</h2>
-    <p>The product ID you entered does not exist.</p>
-    <a routerLink="/products" class="back-btn">Back to Products</a>
-  </div>
-}
+  }
+</div>

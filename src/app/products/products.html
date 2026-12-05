@@ -2,17 +2,46 @@
 
 <div class="products-grid">
   @for (product of products; track product.id) {
-    <div class="product-card" [ngClass]="{ 'out-card': !product.isAvailable }">
-      <img [src]="product.image" [alt]="product.name">
-      <h3>{{ product.name }}</h3>
-      <p><strong>Category:</strong> {{ product.category }}</p>
-      <p class="price"><strong>Price:</strong> {{ product.price }} JD</p>
-
+    <div
+      class="product-card"
+      [ngClass]="{
+        'available-card': product.isAvailable,
+        'unavailable-card': !product.isAvailable,
+        'discounted-card': product.discount > 0
+      }"
+      [ngStyle]="{
+        'border-color': product.discount >= 15 ? '#ea580c' : product.discount > 0 ? '#16a34a' : '#e2e8f0'
+      }"
+    >
       @if (product.discount > 0) {
-        <p class="discount">Discount: {{ product.discount }}%</p>
+        <span class="offer-badge">Special Offer</span>
       }
 
-      <p [ngClass]="product.isAvailable ? 'available' : 'unavailable'">
+      <img [src]="product.image" [alt]="product.name">
+
+      <h3>{{ product.name | uppercase }}</h3>
+      <p><strong>Category:</strong> {{ product.category | titlecase }}</p>
+      <p class="desc"><strong>Description:</strong> {{ product.description | slice:0:60 }}...</p>
+      <p class="price"><strong>Price:</strong> {{ product.price | currency:'JOD':'symbol':'1.2-2' }}</p>
+
+      <p
+        class="discount"
+        [ngClass]="{
+          'high-discount': product.discount >= 15,
+          'normal-discount': product.discount > 0 && product.discount < 15,
+          'no-discount-text': product.discount === 0
+        }"
+      >
+        <strong>Discount:</strong> {{ (product.discount / 100) | percent }}
+        <span class="num-info">({{ product.discount | number:'1.2-2' }}%)</span>
+      </p>
+
+      <p
+        [ngClass]="{
+          'available': product.isAvailable,
+          'unavailable': !product.isAvailable
+        }"
+      >
         @if (product.isAvailable) {
           Available
         } @else {

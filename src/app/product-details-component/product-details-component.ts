@@ -13,10 +13,18 @@ export class ProductDetailsComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
 
-  selectedProduct?: Product;
+  product: Product | undefined;
+  finalPrice: number = 0;
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.selectedProduct = this.productService.getProductById(id);
+    const idParam = this.route.snapshot.paramMap.get('id');
+    const productId = Number(idParam);
+
+    this.product = this.productService.getProductById(productId);
+
+    if (this.product) {
+      const discountAmount = (this.product.price * (this.product.discount || 0)) / 100;
+      this.finalPrice = this.product.price - discountAmount;
+    }
   }
 }

@@ -10,16 +10,18 @@ import { ProductService } from '../service/product';
 })
 export class Home implements OnInit {
   private productService = inject(ProductService);
-  featuredProducts: Product[] = [];
+
+  products: Product[] = [];
   totalProducts: number = 0;
   availableProducts: number = 0;
+  discountedProducts: number = 0;
 
   ngOnInit(): void {
-    this.featuredProducts = this.productService.getProducts().slice(0, 3);
-
-    this.productService.getProductCount().subscribe((counts) => {
-      this.totalProducts = counts.total;
-      this.availableProducts = counts.available;
+    this.productService.getProductsObservable().subscribe((data) => {
+      this.products = data;
+      this.totalProducts = data.length;
+      this.availableProducts = data.filter((p) => p.isAvailable).length;
+      this.discountedProducts = data.filter((p) => p.discount > 0).length;
     });
   }
 }

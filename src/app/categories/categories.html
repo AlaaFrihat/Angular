@@ -1,15 +1,71 @@
-<h2>Product Categories</h2>
+<div class="categories-page">
+  <h2>Browse by Category</h2>
 
-@if (isLoading) {
-  <p>Loading categories...</p>
-} @else {
-  <div class="categories-grid">
+  <div class="categories-list">
     @for (category of categories; track category) {
-      <div class="category-card" (click)="selectCategory(category)">
-        <h3>{{ category }}</h3>
-      </div>
+      <button
+        type="button"
+        class="category-btn"
+        [ngClass]="{ 'active-category': selectedCategory === category }"
+        (click)="selectCategory(category)"
+      >
+        <span>{{ category | titlecase }}</span>
+        <span class="cat-count">({{ getCategoryCount(category) }})</span>
+      </button>
     }
   </div>
 
-  <p class="message-box">Selected: {{ selectedCategory }}</p>
-}
+  @if (selectedCategory) {
+    <div class="category-banner">
+      <h3>{{ selectedCategory | titlecase }}</h3>
+
+      @switch (selectedCategory) {
+        @case ('Laptops') {
+          <p>Explore our latest electronic devices and high-performance laptops.</p>
+        }
+        @case ('Smartphones') {
+          <p>Explore our latest electronic devices and smart phones.</p>
+        }
+        @case ('Electronics') {
+          <p>Explore our latest electronic devices.</p>
+        }
+        @case ('Gaming') {
+          <p>Discover gaming products.</p>
+        }
+        @case ('Accessories') {
+          <p>Find accessories for your devices.</p>
+        }
+        @case ('Home Appliances') {
+          <p>Explore home appliances.</p>
+        }
+        @default {
+          <p>Browse products available in this category.</p>
+        }
+      }
+    </div>
+  }
+
+  @if (filteredProducts.length > 0) {
+    <div class="category-products-grid">
+      @for (product of filteredProducts; track product.id) {
+        <div class="cat-product-card">
+          <img [src]="product.image" [alt]="product.name" class="cat-product-img">
+          <h4>{{ product.name | uppercase }}</h4>
+          <p class="cat-price">{{ product.price | currency:'JOD':'symbol':'1.2-2' }}</p>
+          <p class="cat-status">
+            @if (product.isAvailable) {
+              <span class="in-stock">Available</span>
+            } @else {
+              <span class="out-stock">Out of Stock</span>
+            }
+          </p>
+          <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-category">
+      <p>No products are available in the {{ selectedCategory | titlecase }} category right now.</p>
+    </div>
+  }
+</div>

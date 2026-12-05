@@ -1,4 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { Product } from '../models/product.model';
+import { ProductService } from '../service/product';
 
 @Component({
   selector: 'app-categories',
@@ -7,18 +9,30 @@ import { Component, OnInit } from '@angular/core';
   styleUrl: './categories.css'
 })
 export class Categories implements OnInit {
-  isLoading: boolean = true;
+  private productService = inject(ProductService);
+
+  allProducts: Product[] = [];
   categories: string[] = [];
-  selectedCategory: string = 'All Products';
+  selectedCategory: string = '';
+  filteredProducts: Product[] = [];
 
   ngOnInit(): void {
-    setTimeout(() => {
-      this.categories = ['All Products', 'Electronics', 'Accessories'];
-      this.isLoading = false;
-    }, 1000);
+    this.productService.getProductsObservable().subscribe((products) => {
+      this.allProducts = products;
+      this.categories = Array.from(new Set(products.map((p) => p.category)));
+
+      if (this.categories.length > 0) {
+        this.selectCategory(this.categories[0]);
+      }
+    });
   }
 
-  selectCategory(cat: string): void {
-    this.selectedCategory = cat;
+  selectCategory(category: string): void {
+    this.selectedCategory = category;
+    this.filteredProducts = this.allProducts.filter((p) => p.category === category);
+  }
+
+  getCategoryCount(category: string): number {
+    return this.allProducts.filter((p) => p.category === category).length;
   }
 }

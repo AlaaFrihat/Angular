@@ -14,6 +14,9 @@ import { Categories } from './categories/categories';
 import { NotFound } from './not-found/not-found';
 import { AddProduct } from './add-product/add-product';
 import { FormsModule } from '@angular/forms';
+import { SpecialOffers } from './special-offers/special-offers';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -29,10 +32,10 @@ import { FormsModule } from '@angular/forms';
     Categories,
     NotFound,
     AddProduct,
+    SpecialOffers,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
   bootstrap: [App],
-  
 })
 export class AppModule {}

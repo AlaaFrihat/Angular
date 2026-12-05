@@ -1,40 +1,44 @@
-<section class="hero">
-  <div class="logo-box"> ElectroShop</div>
-  <h1>Welcome to ElectroShop</h1>
-  <p class="store-desc">
-    Your modern online store for the latest laptops, smartphones, and everyday electronics accessories at competitive prices.
+<section class="welcome-section">
+  <h1>{{ 'welcome to electroshop' | titlecase }}</h1>
+  <p>
+    Discover smart electronics, laptops, gaming gear, and home appliances with great prices and seasonal offers.
   </p>
+</section>
 
-  <div class="hero-links">
-    <a routerLink="/products" class="btn-main">View Products</a>
-    <a routerLink="/categories" class="btn-outline">Browse Categories</a>
+<section class="stats-section">
+  <h2>Shopping Statistics</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number">{{ totalProducts }}</span>
+      <span class="stat-label">Total Products</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ availableProducts }}</span>
+      <span class="stat-label">Available Products</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ discountedProducts }}</span>
+      <span class="stat-label">Discounted Products</span>
+    </div>
   </div>
 </section>
-
-<section class="promo-banner">
-  <h2>Special Offers</h2>
-  <p>Enjoy up to <strong>20% OFF</strong> on selected Electronics and Accessories this week!</p>
-  <a routerLink="/products" class="btn-promo">Shop Offers Now</a>
-</section>
-
-
-<div class="overview-banner">
-  <h3 class="overview-title">ELECTROSHOP OVERVIEW</h3>
-  <p class="overview-stats">
-    <span>{{ totalProducts }} Total Products</span>
-    <span class="divider">|</span>
-    <span>{{ availableProducts }} Available Products</span>
-  </p>
-</div>
 
 <section class="featured-section">
   <h2>Featured Products</h2>
 
   <div class="featured-grid">
-    @for (product of featuredProducts; track product.id) {
+    @for (product of products | slice:0:4; track product.id) {
       <div class="featured-card">
+        <img [src]="product.image" [alt]="product.name" class="featured-img">
         <h3>{{ product.name }}</h3>
-        <p class="featured-price">{{ product.price }} JD</p>
+        <p class="featured-price">{{ product.price | currency:'JOD':'symbol':'1.2-2' }}</p>
+
+        @if (product.discount > 0) {
+          <p class="featured-discount">Discount: {{ (product.discount / 100) | percent }}</p>
+        } @else {
+          <p class="featured-discount no-discount">No Discount</p>
+        }
+
         <a [routerLink]="['/products', product.id]" class="details-link">View Details</a>
       </div>
     }
