@@ -1,0 +1,48 @@
+<section class="cart-page">
+  <h2>Shopping Cart</h2>
+
+  @if (items.length === 0) {
+    <div class="empty-cart">
+      <p>Your shopping cart is currently empty.</p>
+      <a routerLink="/products" class="shop-link">Browse Electronics</a>
+    </div>
+  } @else {
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of items; track item.product.id) {
+          <tr>
+            <td>{{ item.product.title | titlecase }}</td>
+            <td>{{ getUnitPrice(item) | currency:'USD':'symbol':'1.2-2' }}</td>
+            <td>
+              <button type="button" class="qty-btn" (click)="decreaseQty(item)">-</button>
+              <span class="qty-val">{{ item.quantity }}</span>
+              <button type="button" class="qty-btn" (click)="increaseQty(item)">+</button>
+            </td>
+            <td>{{ getSubtotal(item) | currency:'USD':'symbol':'1.2-2' }}</td>
+            <td>
+              <button type="button" class="remove-btn" (click)="removeItem(item.product.id)">
+                Remove
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <h3>Grand Total: {{ getGrandTotal() | currency:'USD':'symbol':'1.2-2' }}</h3>
+      <a routerLink="/checkout" class="checkout-btn">Proceed to Checkout</a>
+    </div>
+
+    
+  }
+</section>

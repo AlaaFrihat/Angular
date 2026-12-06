@@ -1,0 +1,43 @@
+<section class="categories-page">
+  <h2>Product Categories</h2>
+
+  @if (isLoading) {
+    <p class="status-msg">Loading categories...</p>
+  } @else {
+    <div class="categories-bar">
+      @for (category of categories; track category) {
+        <button
+          type="button"
+          class="cat-btn"
+          [ngClass]="{ 'active-cat': selectedCategory === category }"
+          (click)="selectCategory(category)"
+        >
+          {{ category | titlecase }}
+        </button>
+      }
+    </div>
+
+    @if (selectedCategory) {
+      <h3>{{ selectedCategory | titlecase }}</h3>
+    }
+
+    @if (filteredProducts.length > 0) {
+      <div class="products-grid">
+        @for (product of filteredProducts; track product.id) {
+          <article class="product-card">
+            <img [src]="product.thumbnail" [alt]="product.title" class="product-img" />
+            <h4>{{ product.title | titlecase }}</h4>
+            <p class="price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</p>
+            @if (product.brand) {
+              <p class="brand"><strong>Brand:</strong> {{ product.brand }}</p>
+            }
+
+            <a [routerLink]="['/products', product.id]" class="details-btn">View Details</a>
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="empty-msg">No products found in this category.</p>
+    }
+  }
+</section>

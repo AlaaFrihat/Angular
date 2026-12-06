@@ -1,0 +1,81 @@
+<section class="details-page">
+  <a routerLink="/products" class="back-link">Back to Products</a>
+
+  @if (isLoading) {
+    <p class="status-msg">Loading product details...</p>
+  } @else if (errorMessage) {
+    <p class="error-msg">{{ errorMessage }}</p>
+  } @else if (product) {
+    <div class="details-card">
+      <div class="media-box">
+        <img [src]="product.thumbnail" [alt]="product.title" class="main-img" />
+      </div>
+
+      <div class="info-box">
+        <h2>{{ product.title | titlecase }}</h2>
+
+        <p class="meta">
+          <strong>Category:</strong> {{ product.category | titlecase }}
+          @if (product.brand) {
+            <span> | <strong>Brand:</strong> {{ product.brand }}</span>
+          }
+        </p>
+
+        <p class="rating">
+          <strong>Rating:</strong> {{ product.rating | number:'1.1-1' }} / 5
+        </p>
+
+        <div class="price-box">
+          @if (product.discountPercentage > 0) {
+            <p class="original-price">
+              <strong>Original Price:</strong>
+              <span>{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+            </p>
+            <p class="discounted-price">
+              <strong>Discounted Price ({{ (product.discountPercentage / 100) | percent:'1.0-1' }} off):</strong>
+              {{ getDiscountedPrice(product) | currency:'USD':'symbol':'1.2-2' }}
+            </p>
+          } @else {
+            <p class="discounted-price">
+              <strong>Price:</strong> {{ product.price | currency:'USD':'symbol':'1.2-2' }}
+            </p>
+          }
+        </div>
+
+        <p class="description">
+          <strong>Description:</strong> {{ product.description }}
+        </p>
+
+        @if (product.stock !== undefined) {
+          <p class="stock">
+            <strong>Available Stock:</strong> {{ product.stock }} units
+          </p>
+        }
+
+        <div class="specs-box">
+          <h3>Technical Specifications</h3>
+          <ul>
+            @if (product.brand) {
+              <li><strong>Brand:</strong> {{ product.brand }}</li>
+            }
+            @if (product.weight !== undefined) {
+              <li><strong>Weight:</strong> {{ product.weight | number:'1.1-2' }} kg</li>
+            }
+            @if (product.dimensions) {
+              <li>
+                <strong>Dimensions:</strong>
+                {{ product.dimensions.width }} × {{ product.dimensions.height }} × {{ product.dimensions.depth }} cm
+              </li>
+            }
+            @if (product.warrantyInformation) {
+              <li><strong>Warranty:</strong> {{ product.warrantyInformation }}</li>
+            }
+            @if (product.shippingInformation) {
+              <li><strong>Shipping:</strong> {{ product.shippingInformation }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  }
+</section>

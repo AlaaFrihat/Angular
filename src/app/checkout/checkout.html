@@ -1,0 +1,89 @@
+<section class="checkout-page">
+  <h2>Place an Order</h2>
+
+  @if (items.length === 0) {
+    <div class="empty-box">
+      <p>No products in your cart to checkout.</p>
+      <a routerLink="/products" class="link-btn">Go to Products</a>
+    </div>
+  } @else {
+    <div class="checkout-grid">
+      <form (ngSubmit)="submitOrder()" class="checkout-form" #orderForm="ngForm">
+        <h3>Customer & Delivery Information</h3>
+
+        <div class="form-group">
+          <label for="customerName">Customer Name</label>
+          <input
+            id="customerName"
+            name="customerName"
+            type="text"
+            [(ngModel)]="customerName"
+            required
+            placeholder="Enter your full name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            [(ngModel)]="email"
+            required
+            placeholder="example@email.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            [(ngModel)]="phone"
+            required
+            placeholder="+962 7X XXX XXXX"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="deliveryAddress">Delivery Address</label>
+          <textarea
+            id="deliveryAddress"
+            name="deliveryAddress"
+            rows="3"
+            [(ngModel)]="deliveryAddress"
+            required
+            placeholder="City, street, building details"
+          ></textarea>
+        </div>
+
+        @if (errorMessage) {
+          <p class="error-msg">{{ errorMessage }}</p>
+        }
+
+        <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Submitting Order...' : 'Confirm Order' }}
+        </button>
+      </form>
+
+      <aside class="order-summary">
+        <h3>Selected Products</h3>
+        <ul class="summary-list">
+          @for (item of items; track item.product.id) {
+            <li>
+              <span>{{ item.product.title | titlecase }} × {{ item.quantity }}</span>
+              <strong>{{ getSubtotal(item) | currency:'USD':'symbol':'1.2-2' }}</strong>
+            </li>
+          }
+        </ul>
+
+        <div class="total-row">
+          <span>Total Price:</span>
+          <strong>{{ getTotalPrice() | currency:'USD':'symbol':'1.2-2' }}</strong>
+        </div>
+      </aside>
+    </div>
+  }
+</section>

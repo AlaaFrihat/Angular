@@ -1,0 +1,21 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { SpecialOffers } from './special-offers';
+
+describe('SpecialOffers', () => {
+  let component: SpecialOffers;
+  let fixture: ComponentFixture<SpecialOffers>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [SpecialOffers],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(SpecialOffers);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

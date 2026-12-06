@@ -1,0 +1,73 @@
+.offers-page {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.offer-card {
+  background: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.offer-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.discount-badge {
+  color: #ea580c;
+  font-weight: 700;
+}
+
+.original-price span {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.discounted-price {
+  color: #15803d;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.add-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #f97316;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.details-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
