@@ -1,0 +1,188 @@
+<section class="edit-page">
+  <a routerLink="/product-management" class="back-link">Back to Product Management</a>
+
+  <h2>Update Product</h2>
+
+  @if (isLoading) {
+    <p class="status-msg">Loading existing product information...</p>
+  } @else if (errorMessage) {
+    <p class="error-msg">{{ errorMessage }}</p>
+  } @else if (product) {
+    @if (successMessage) {
+      <div class="success-banner" role="status">
+        <strong>Success:</strong> {{ successMessage }}
+      </div>
+    }
+
+    <div class="edit-grid">
+      <form (ngSubmit)="submitUpdate()" class="edit-form" #editForm="ngForm">
+        <div class="form-header">
+          <h3>Edit Product Details</h3>
+          <span class="id-badge">ID: #{{ product.id }}</span>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Product Name</label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            [(ngModel)]="formData.title"
+            required
+            placeholder="Enter product name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            rows="4"
+            [(ngModel)]="formData.description"
+            required
+            placeholder="Enter product description"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">Price</label>
+            <input
+              id="price"
+              name="price"
+              type="number"
+              step="0.01"
+              min="0"
+              [(ngModel)]="formData.price"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="stock">Stock Quantity</label>
+            <input
+              id="stock"
+              name="stock"
+              type="number"
+              step="1"
+              min="0"
+              [(ngModel)]="formData.stock"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="brand">Brand</label>
+            <input
+              id="brand"
+              name="brand"
+              type="text"
+              [(ngModel)]="formData.brand"
+              placeholder="Enter brand name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <input
+              id="category"
+              name="category"
+              type="text"
+              [(ngModel)]="formData.category"
+              required
+              placeholder="Enter category"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="discountPercentage">Discount Percentage</label>
+            <input
+              id="discountPercentage"
+              name="discountPercentage"
+              type="number"
+              step="0.01"
+              min="0"
+              max="100"
+              [(ngModel)]="formData.discountPercentage"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="thumbnail">Product Image</label>
+            <input
+              id="thumbnail"
+              name="thumbnail"
+              type="text"
+              [(ngModel)]="formData.thumbnail"
+              required
+              placeholder="https://..."
+            />
+          </div>
+        </div>
+
+        @if (submitError) {
+          <p class="error-msg">{{ submitError }}</p>
+        }
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Updating Product...' : 'Update Product' }}
+          </button>
+          <a routerLink="/product-management" class="cancel-link">Cancel</a>
+        </div>
+      </form>
+
+      <aside class="preview-column">
+        <div class="preview-card">
+          <h3>Product Preview</h3>
+          <img
+            [src]="formData.thumbnail || product.thumbnail"
+            [alt]="formData.title || product.title"
+            class="preview-img"
+          />
+          <p class="preview-title">{{ (formData.title || product.title) | titlecase }}</p>
+          <p class="preview-meta">
+            <strong>Brand:</strong> {{ formData.brand || 'N/A' }} |
+            <strong>Category:</strong> {{ (formData.category || product.category) | titlecase }}
+          </p>
+          <p class="preview-price">
+            {{ formData.price | currency:'USD':'symbol':'1.2-2' }}
+            <span class="preview-stock">(Stock: {{ formData.stock }})</span>
+          </p>
+        </div>
+
+        @if (updatedProduct) {
+          <div class="updated-card">
+            <h3>Updated Product Information</h3>
+            <ul class="updated-list">
+              <li><strong>Product ID:</strong> #{{ updatedProduct.id }}</li>
+              <li><strong>Product Name:</strong> {{ updatedProduct.title | titlecase }}</li>
+              <li><strong>Brand:</strong> {{ updatedProduct.brand || 'N/A' }}</li>
+              <li><strong>Category:</strong> {{ updatedProduct.category | titlecase }}</li>
+              <li>
+                <strong>Price:</strong>
+                {{ updatedProduct.price | currency:'USD':'symbol':'1.2-2' }}
+              </li>
+              <li><strong>Stock Quantity:</strong> {{ updatedProduct.stock }}</li>
+              <li>
+                <strong>Discount Percentage:</strong>
+                {{ updatedProduct.discountPercentage | number:'1.0-2' }}%
+              </li>
+              <li><strong>Description:</strong> {{ updatedProduct.description }}</li>
+            </ul>
+
+            <a routerLink="/product-management" class="dashboard-btn">
+              Return to Product Management
+            </a>
+          </div>
+        }
+      </aside>
+    </div>
+  }
+</section>

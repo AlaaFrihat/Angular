@@ -28,3 +28,23 @@ export interface ProductsResponse {
   skip: number;
   limit: number;
 }
+
+export interface UpdateProductRequest {
+  title: string;
+  description: string;
+  price: number;
+  brand: string;
+  category: string;
+  stock: number;
+  discountPercentage: number;
+  thumbnail: string;
+}
+
+export interface UpdatedProductResponse extends Product {
+  modifiedOn?: string;
+}
+
+export interface DeletedProductResponse extends Product {
+  isDeleted: boolean;
+  deletedOn: string;
+}

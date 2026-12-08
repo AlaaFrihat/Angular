@@ -1,7 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, map } from 'rxjs';
-import { Product, ProductsResponse } from '../models/product.model';
+import { BehaviorSubject, Observable, map, tap } from 'rxjs';
+import {
+  DeletedProductResponse,
+  Product,
+  ProductsResponse,
+  UpdateProductRequest,
+  UpdatedProductResponse,
+} from '../models/product.model';
 import { CartItem, CartResponse, ConfirmedOrder, CreateCartRequest } from '../models/cart.model';
 
 @Injectable({
@@ -24,6 +30,18 @@ export class StoreService {
   private lastOrderSubject = new BehaviorSubject<ConfirmedOrder | null>(null);
   lastOrder$ = this.lastOrderSubject.asObservable();
 
+  private updatedProductsMap = new Map<number, Product>();
+  private deletedProductIds = new Set<number>();
+
+  private applySessionChanges(products: Product[]): Product[] {
+    return products
+      .filter((p) => !this.deletedProductIds.has(p.id))
+      .map((p) => {
+        const updated = this.updatedProductsMap.get(p.id);
+        return updated ? { ...p, ...updated } : p;
+      });
+  }
+
   // 1. GET: Retrieve all products
   getAllProducts(limit: number = 100): Observable<ProductsResponse> {
     return this.http.get<ProductsResponse>(`${this.baseUrl}/products?limit=${limit}`);
@@ -32,8 +50,10 @@ export class StoreService {
   getElectronicsProducts(limit: number = 100): Observable<Product[]> {
     return this.getAllProducts(limit).pipe(
       map((res) =>
-        res.products.filter((p) =>
-          this.electronicsCategories.includes(p.category.toLowerCase())
+        this.applySessionChanges(
+          res.products.filter((p) =>
+            this.electronicsCategories.includes(p.category.toLowerCase())
+          )
         )
       )
     );
@@ -41,14 +61,24 @@ export class StoreService {
 
   // 2. GET: Retrieve a product by ID
   getProductById(id: number): Observable<Product> {
-    return this.http.get<Product>(`${this.baseUrl}/products/${id}`);
+    return this.http.get<Product>(`${this.baseUrl}/products/${id}`).pipe(
+      map((product) => {
+        const updated = this.updatedProductsMap.get(id);
+        return updated ? { ...product, ...updated } : product;
+      })
+    );
   }
 
   // 3. GET: Retrieve products by category
   getProductsByCategory(category: string): Observable<ProductsResponse> {
-    return this.http.get<ProductsResponse>(
-      `${this.baseUrl}/products/category/${encodeURIComponent(category)}`
-    );
+    return this.http
+      .get<ProductsResponse>(`${this.baseUrl}/products/category/${encodeURIComponent(category)}`)
+      .pipe(
+        map((res) => ({
+          ...res,
+          products: this.applySessionChanges(res.products),
+        }))
+      );
   }
 
   getCategories(): Observable<string[]> {
@@ -60,6 +90,34 @@ export class StoreService {
   // 4. POST: Submit a purchase order
   createCartOrder(payload: CreateCartRequest): Observable<CartResponse> {
     return this.http.post<CartResponse>(`${this.baseUrl}/carts/add`, payload);
+  }
+
+  // 5. PUT: Update an existing product
+  updateProduct(id: number, payload: UpdateProductRequest): Observable<UpdatedProductResponse> {
+    return this.http
+      .put<UpdatedProductResponse>(`${this.baseUrl}/products/${id}`, payload)
+      .pipe(
+        tap((updated) => {
+          const merged: Product = {
+            ...payload,
+            ...updated,
+            id: updated?.id ?? id,
+          };
+          this.updatedProductsMap.set(id, merged);
+        })
+      );
+  }
+
+  // 6. DELETE: Delete a product
+  deleteProduct(id: number): Observable<DeletedProductResponse> {
+    return this.http
+      .delete<DeletedProductResponse>(`${this.baseUrl}/products/${id}`)
+      .pipe(
+        tap(() => {
+          this.deletedProductIds.add(id);
+          this.updatedProductsMap.delete(id);
+        })
+      );
   }
 
   getDiscountedPrice(product: Product): number {

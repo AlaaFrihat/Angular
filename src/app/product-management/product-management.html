@@ -1,0 +1,117 @@
+<section class="management-page">
+  <div class="page-header">
+    <div>
+      <h2>Product Management</h2>
+      <p class="subtitle">Manage electronics store inventory, update details, or delete products.</p>
+    </div>
+
+    <div class="header-actions">
+      <span class="count-badge">{{ products.length }} products</span>
+      <button type="button" class="refresh-btn" (click)="loadProducts()" [disabled]="isLoading">
+        Refresh Products
+      </button>
+    </div>
+  </div>
+
+  @if (deleteSuccessMessage) {
+    <div class="success-banner" role="status">
+      <strong>Success:</strong> {{ deleteSuccessMessage }}
+    </div>
+  }
+
+  @if (deleteErrorMessage) {
+    <div class="error-banner" role="alert">
+      <strong>Error:</strong> {{ deleteErrorMessage }}
+    </div>
+  }
+
+  @if (productToDelete) {
+    <div class="confirm-backdrop">
+      <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+        <h3 id="confirm-delete-title">Confirm Product Deletion</h3>
+        <p>
+          Are you sure you want to delete
+          <strong>{{ productToDelete.title | titlecase }}</strong>
+          (ID: #{{ productToDelete.id }})?
+        </p>
+        <div class="confirm-actions">
+          <button
+            type="button"
+            class="confirm-delete-btn"
+            [disabled]="isDeleting"
+            (click)="confirmDelete()"
+          >
+            {{ isDeleting ? 'Deleting...' : 'Confirm Delete' }}
+          </button>
+          <button
+            type="button"
+            class="cancel-btn"
+            [disabled]="isDeleting"
+            (click)="cancelDelete()"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (isLoading) {
+    <p class="status-msg">Loading products...</p>
+  } @else if (errorMessage) {
+    <p class="error-msg">{{ errorMessage }}</p>
+  } @else if (products.length === 0) {
+    <div class="empty-box">
+      <p>No products available to manage.</p>
+    </div>
+  } @else {
+    <div class="table-wrapper">
+      <table class="management-table">
+        <thead>
+          <tr>
+            <th>Product Image</th>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock Quantity</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td>
+                <img [src]="product.thumbnail" [alt]="product.title" class="thumb-img" />
+              </td>
+              <td>#{{ product.id }}</td>
+              <td class="product-name">{{ product.title | titlecase }}</td>
+              <td>{{ product.brand || 'N/A' }}</td>
+              <td>{{ product.category | titlecase }}</td>
+              <td class="price-cell">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</td>
+              <td>{{ product.stock }}</td>
+              <td>
+                <div class="action-buttons">
+                  <a
+                    [routerLink]="['/product-management/edit', product.id]"
+                    class="edit-btn"
+                  >
+                    Edit Product
+                  </a>
+                  <button
+                    type="button"
+                    class="delete-btn"
+                    (click)="requestDelete(product)"
+                  >
+                    Delete Product
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
